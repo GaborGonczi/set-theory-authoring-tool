@@ -217,7 +217,13 @@ class InterpreterHost
         $variableMap = new Map([]);
 
         foreach ($variableArray as $name => $value) {
-            $variableMap->add($name,$this->getApropriateObject(json_decode($value, true)));
+            $decodedValue=json_decode($value, true);
+            if(!is_array($decodedValue)){
+                $variableMap->add($name,$decodedValue);
+            }
+            else {
+                $variableMap->add($name,$this->getApropriateObject($decodedValue));
+            }
         }
 
         return $variableMap;

@@ -24,6 +24,10 @@ export class Variables {
   public displayValue(value:string) {
     let parsed:ParsedObject=JSON.parse(value);
 
+    if(!parsed){
+      return;
+    }
+
     switch (parsed.name) {
       case 'Set':
         return new Set(parsed.elements.map((element:ParsedElement)=>getObjectElement(element)));

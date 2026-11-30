@@ -172,6 +172,9 @@ class Parser
                 break;
             case (Token::IDENTIFIER['name']):
                 $this->match($lookahead['value']);
+                if($this->definedVariable===null){
+                    $this->definedVariable=$lookahead['value'];
+                }
                 $result = Parser::$vars->get($lookahead['value']);
                 if ($result == null) {
                     $result = $lookahead['value'];
@@ -844,7 +847,6 @@ class Parser
                     switch ($rest['op']) {
                         case (Token::TOBEEQUAL['value']):
                             $setoperationside = $lookahead['value'];
-                            $this->definedVariable = $setoperationside;
                             $rest = Functions::flatSetExpression($rest);
                             unset($rest[0]);
                             if (count($rest) == 1) {
