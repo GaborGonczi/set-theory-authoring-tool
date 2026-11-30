@@ -1,4 +1,4 @@
-import { AfterViewInit, Component, computed, ElementRef, inject, Signal, ViewChild } from '@angular/core';
+import { afterNextRender, afterRenderEffect, AfterViewInit, Component, computed, ElementRef, inject, Signal, ViewChild } from '@angular/core';
 import { DocumentRow } from '@src/app/features/evaluator/components/tools/components/document/components/document-row/document-row';
 import { DOCUMENT_IMPORTS } from '@src/app/features/evaluator/components/tools/components/document/document.imports';
 import { Expression } from '@src/app/features/evaluator/models/expression';
@@ -34,6 +34,22 @@ export class Document implements AfterViewInit {
 
   ngAfterViewInit(): void {
     this.newRow.focus();
+  }
+
+  constructor() {
+    afterRenderEffect({
+      earlyRead: () => {
+        this.rows();
+        return this.document.nativeElement.scrollHeight;
+      },
+      write: (scrollHeight) => {
+        this.newRow.focus();
+        this.document.nativeElement.scrollTo({
+          top: scrollHeight(),
+          behavior: 'instant'
+        });
+      }
+    });
   }
 
 }
