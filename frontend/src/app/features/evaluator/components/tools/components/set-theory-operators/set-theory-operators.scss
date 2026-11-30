@@ -12,3 +12,13 @@ button {
   border-radius: 15px;
 
 }
+
+
+@media (max-width:1000px) {
+  .grid-container {
+    grid-template-columns: repeat(auto-fit, 50px);
+    grid-template-rows: auto;
+    margin-left: 12.5px;
+    margin-bottom: 15px;
+  }
+}
