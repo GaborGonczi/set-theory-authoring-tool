@@ -4,6 +4,8 @@
 * text=auto
 * text eol=lf
 *.ttf -text
+*.png binary
+*.ico binary
 
 ###############################################################################
 # Set default behavior for command prompt diff.
